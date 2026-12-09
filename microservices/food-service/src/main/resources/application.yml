@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: "food-service"
+  config:
+    import: "configserver:http://localhost:9096/"
+  profiles:
+    active: prod
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
+#    eureka configurations
+#database in important
+
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        slidingWindowSize: 10
+        permitted-number-of-calls-in-half-open-state: 2
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10000
